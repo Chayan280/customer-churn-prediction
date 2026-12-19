@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Prediction</title>
+</head>
+<body>
+
+<h2>Customer Churn Prediction</h2>
+
+<form action="/predict" method="post">
+
+    Gender:
+    <select name="gender">
+        <option>Male</option>
+        <option>Female</option>
+    </select><br><br>
+
+    Senior Citizen:
+    <input type="number" name="SeniorCitizen"><br><br>
+
+    Partner:
+    <select name="Partner">
+        <option>Yes</option>
+        <option>No</option>
+    </select><br><br>
+
+    Dependents:
+    <select name="Dependents">
+        <option>No</option>
+        <option>Yes</option>
+    </select><br><br>
+
+    Tenure:
+    <input type="number" name="tenure"><br><br>
+
+    Monthly Charges:
+    <input type="number" step="0.01" name="MonthlyCharges"><br><br>
+
+    Total Charges:
+    <input type="number" step="0.01" name="TotalCharges"><br><br>
+
+    Internet Service:
+    <select name="InternetService">
+        <option>Fiber optic</option>
+        <option>DSL</option>
+        <option>No</option>
+    </select><br><br>
+
+    Phone Service:
+    <select name="PhoneService">
+        <option>Yes</option>
+        <option>No</option>
+    </select><br><br>
+
+    <button type="submit">Predict</button>
+
+</form>
+
+{% if prediction %}
+    <h3>Result: {{ prediction }}</h3>
+    <h3>Probability: {{ probability }}</h3>
+{% endif %}
+
+</body>
+</html>
